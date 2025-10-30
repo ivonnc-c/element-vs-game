@@ -1,0 +1,169 @@
+body {
+    font-family: 'Arial', 'Microsoft JhengHei', sans-serif;
+    text-align: center;
+    background-color: #f0f4f8;
+    color: #333;
+    padding: 20px;
+}
+
+h1 {
+    color: #005a9c;
+}
+
+/* 點子 1：開始選單樣式 
+*/
+#start-screen {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.difficulty-level {
+    margin: 25px 0;
+}
+.btn-difficulty {
+    font-size: 1.5em;
+    padding: 12px 30px;
+    width: 80%;
+    background-color: #0275d8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.btn-difficulty:hover {
+    background-color: #025aa5;
+}
+.difficulty-desc {
+    font-size: 1em;
+    color: #555;
+    margin-top: 8px;
+}
+
+
+/* 題目區樣式 */
+#question-area {
+    font-size: 3em;
+    font-weight: bold;
+    color: #d9534f;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 80%;
+    max-width: 600px;
+    height: 60px; /* 固定高度防止跳動 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 遊戲容器 (Flex 排版) */
+#game-container {
+    display: flex;
+    justify-content: space-around; /* 左右分散對齊 */
+    align-items: flex-start;
+    flex-wrap: wrap; /* 手機上會自動換行 */
+}
+
+/* 玩家區域 */
+.player-zone {
+    flex-basis: 45%; /* 每個玩家佔 45% 寬度 */
+    min-width: 300px; /* 最小寬度 */
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.score-board {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #0275d8;
+    margin-bottom: 15px;
+}
+
+/* 賓果卡表格樣式 */
+.bingo-card table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+.bingo-card td {
+    /* 點子 1：移除固定寬度，改由 class 控制
+    */
+    height: 60px;
+    border: 2px solid #ccc;
+    font-size: 1.4em;
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    background-color: #fdfdfd;
+    transition: background-color 0.2s, color 0.2s;
+}
+/* 點子 1：動態寬度 */
+.bingo-card .cols-6 td { width: 16.66%; }
+.bingo-card .cols-5 td { width: 20%; }
+
+
+/* 滑鼠懸停效果 */
+.bingo-card td:not(.found):hover {
+    background-color: #e6f7ff;
+}
+
+/* 點子 2：修改 .found，並新增 .winner / .loser 
+*/
+.bingo-card td.found {
+    cursor: not-allowed; /* .found 只負責鎖定，不負責顏色 */
+}
+.bingo-card td.winner {
+    background-color: #5cb85c; /* 綠色 (贏家) */
+    color: white;
+    text-decoration: line-through;
+}
+.bingo-card td.loser {
+    background-color: #333; /* 暗黑色 (輸家) */
+    color: #888;
+    text-decoration: line-through;
+}
+
+
+/* 點擊錯誤的短暫樣式 (點子 3 已移除) */
+.bingo-card td.wrong {
+    background-color: #d9534f; /* 紅色 */
+    color: white;
+    animation: shake 0.3s;
+}
+
+/* 遊戲結束訊息 */
+#game-over-message {
+    margin-top: 30px;
+    font-size: 1.2em;
+}
+#game-over-message button {
+    font-size: 1em;
+    padding: 10px 20px;
+    background-color: #0275d8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+#game-over-message button:hover {
+    background-color: #025aa5;
+}
+
+/* 搖晃動畫 (點錯時) */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
